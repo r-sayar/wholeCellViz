@@ -433,8 +433,8 @@ body.rail-open #l3r-rail{transform:none}
     <p class="sd" id="dl-2-desc">Mitochondrial pathways (MitoCarta 3.0) — area ∝ RNA, 1/k split per gene. Toggle between the <strong>pathway map</strong> and <strong>Reactome bars</strong>.</p>
     <!-- View toggle -->
     <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
-      <button class="btn active" id="dl-btn-treemap" onclick="dlMitoView('treemap')">▦ Pathway Map</button>
-      <button class="btn" id="dl-btn-bars" onclick="dlMitoView('bars')">▭ Reactome Bars</button>
+      <button class="btn active" id="dl-btn-treemap" onclick="dlCompartmentView('treemap')">▦ Pathway Map</button>
+      <button class="btn" id="dl-btn-bars" onclick="dlCompartmentView('bars')">▭ Reactome Bars</button>
     </div>
 
     <!-- Combined: left slot (image ↔ bars) + treemap column (always visible) -->
@@ -1502,7 +1502,7 @@ const TCA_META = {"CS": {"gene": "CS", "rna": 0.756, "neut": 0.109, "name": "Cit
   }
   drawMito();
   window.vizRegister(drawMito);
-  // Expose so dlMitoView() can redraw at the correct width once the section is visible
+  // Expose so dlCompartmentView() can redraw at the correct width once the section is visible
   // (drawGrid measures parent width, which is 0 while the section is display:none).
   window.drawMitoTreemap = drawMito;
 
@@ -2744,7 +2744,7 @@ const _COMPARTMENT_KEY = {
 const _COMPARTMENT_LABEL = n => n.replace(/\n/g, ' ');
 
 // Double-click on a compartment: zoom-in animation into Level 2 (no scroll), and
-// the diagram becomes the whole-cell image (handled by dlMitoView's cell.png).
+// the diagram becomes the whole-cell image (handled by dlCompartmentView's cell.png).
 function _zoomToLevel2(name){
   const dl1b = document.getElementById('dl-1b');
   const dl2  = document.getElementById('dl-2');
@@ -2837,7 +2837,7 @@ function drillTo(level, compartment, preview, noScroll) {
     const isMito = _explorerCompartment === 'Mitochondrion';
 
     // Render both panels (Reactome bars left + pathway map right) for this compartment.
-    dlMitoView();
+    dlCompartmentView();
 
     // Update L2 description
     const desc = document.getElementById('dl-2-desc');
@@ -2874,10 +2874,11 @@ function drillBack() {
   else if (_explorerLevel === '2') drillTo('1b');
 }
 
-// Toggle View 2's LEFT slot: Pathway Map shows the whole-cell image; Reactome Bars
-// replaces the image with the bars. The pathway-map treemap COLUMN stays visible in
-// both. Mito → MitoCarta treemap; every other compartment → on-demand Reactome treemap.
-function dlMitoView(view) {
+// Toggle LEFT slot view for any compartment: Pathway Map vs Reactome Bars.
+// - Pathway Map: shows compartment treemap (Mito→MitoCarta, others→Reactome on-demand)
+// - Bars: Reactome subgroup bar chart. COLUMN stays visible in both modes.
+// Generalized for any GO-CC compartment (Mito, Cytosol, Nucleus, etc.).
+function dlCompartmentView(view) {
   view = view || 'treemap';
   const imgSlot = document.getElementById('dl-mito-treemap');   // whole-cell image slot
   const bars    = document.getElementById('dl-mito-bars');
