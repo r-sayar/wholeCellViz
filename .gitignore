@@ -55,7 +55,13 @@ README_RESTRUCTURING.md
 RESTRUCTURING_COMPLETE.md
 RESTRUCTURING_VISUAL_GUIDE.md
 
-# Team documents (not code)
+# Team documents & class-specific files (not code)
 team29*.pdf
 team29*.docx
 final_report/
+docs/final_report*.md
+docs/HANDOFF_specificity_into_main.md
+docs/mito-specificity-encoding.md
+docs/why-no-pathway-database-dominates.md
+make_report.py
+results/prototype_clock_face.html
