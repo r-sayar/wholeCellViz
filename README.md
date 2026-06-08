@@ -1,47 +1,31 @@
-# Blood Proteome GO Enrichment – Interactive Visualization
+# wholeCellViz
 
-Interactive Gene Ontology (GO) enrichment visualizations for the **PeptideAtlas human blood proteome**.  
+Interactive visualization of cells, cell types and tissues holistically. Focused right now on transcriptomic data, but designed to expand into all omics (proteomics, metabolomics, etc.).
+
 Open any of the HTML files in `results/` directly in a browser — no server needed.
 
-## Visualizations
+## Main Visualization
 
 | File | Description |
 |------|-------------|
-| [`results/go_enrichment_network.html`](results/go_enrichment_network.html) | Force-directed network — nodes = GO terms, edges = shared genes. Hover to see term details and gene lists. |
-| [`results/go_enrichment_interactive.html`](results/go_enrichment_interactive.html) | Interactive bubble/scatter of enriched GO terms, colored by namespace. |
-| [`results/go_enrichment_dotplot.html`](results/go_enrichment_dotplot.html) | Dot plot of top enriched terms (size = gene count, color = FDR). |
+| [`results/transcriptome_multilevel_viz.html`](results/transcriptome_multilevel_viz.html) | **Main viz** — Explore gene expression from cell type populations (Level 1) → genomic context (Level 1a) → cellular compartments (Level 1b) → pathways (Levels 2–3½) → detailed pathway maps (Level 4). Supports custom expression data upload. |
+| [`results/index.html`](results/index.html) | Landing page with links to all visualizations. |
 
-## Reproducing the analysis
+### Prototype & Exploratory Visualizations
 
-### 1. Install dependencies
+| File | Description |
+|------|-------------|
+| [`results/database_lenses.html`](results/database_lenses.html) | Same multilevel expression data explored through 8 different biological vocabularies (GO, Reactome, KEGG, etc.). |
+| [`results/database_crosswalk.html`](results/database_crosswalk.html) | Interactive mapping between gene identifiers and biological databases. |
 
-```bash
-pip install goatools pandas numpy matplotlib seaborn plotly networkx
-```
+## Architecture
 
-### 2. Run GO enrichment
+**Current state:** Prototype focused on transcriptomic data from Tabula Sapiens blood (85k cells, 25 cell types).
 
-```bash
-python peptide_atlas_go_enrichment.py   # computes enrichment → results/go_enrichment_results.tsv
-```
+**Design targets:**
+- Generalize beyond mitochondria to other organelles (peroxisome, ER, Golgi, lysosome)
+- Add non-transcriptomic layers (proteomics, metabolomics)
+- Support custom tissue/cell-type datasets
+- Plug-and-play pathway databases (Reactome, KEGG, GO, custom)
 
-### 3. Generate interactive HTMLs
-
-```bash
-python go_network_graph.py   # network graph
-python go_enrichment.py      # dotplot + interactive scatter
-```
-
-### Data
-
-- `data/peptide_atlas_blood.tsv` – raw PeptideAtlas blood proteome export  
-- `data/peptide_atlas_unique_genes.tsv` – unique gene symbols used as the study set  
-- Large background files (`go-basic.obo`, `gene2go`) are downloaded automatically on first run.
-
-## Namespace color coding
-
-| Color | Namespace |
-|-------|-----------|
-| Blue  | Biological Process |
-| Red   | Molecular Function |
-| Green | Cellular Component |
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for current limitations and refactoring roadmap.
